@@ -1,27 +1,73 @@
-# Cel projektu.
-Celem tego projektu jest nauka, zrozumienie i pokazanie mojej drogi nauki algorytmów wyszukiwania drogi pomiędzy punktami A i B. Dodatkowo jezeli wystarczy motywacji, chce porównać wydajność w róznych językach programowania, - opcje ktore biore pod uwage to: python3, Rust, Go, C#, C++ - aby znaleść najefektywniejszy język dla zadań określonych w ponizszej specyfikacji pod dwoma wzgledami:
-1. Czas wykonania operacji. 
-2. Ilość konsumowanej pamięci RAM.
+# Project Goal
+The goal of this project is to learn, understand, and document my journey of studying pathfinding algorithms used to find a route between points A and B.
 
-# Motywacja
-Chęć nauczenia się czegoś, w pełni a nie bazowanie ciągle na wiedzy AI, co samo w sobie nie wyklucza korzystania z tych narzędzi podczas tej drogi. Dla mnie motywacją jest zrozumienie czegos w pełnii, tak ze gdy ktoś mnie zapyta będę w stanie mu odpowiedzieć. +1 cel opisany pod koniec genezy.
+Additionally, if I have enough motivation, I would like to compare performance across different programming languages. The options I am considering are: Python 3, Rust, Go, C#, and C++.
 
-# Geneza powstania projektu.
-W przeszłości napisałem bota do gry https://transporttycoon.pl który wykonywał dla mnie podstawowe czynności (Mam nadzieje ze tworcy tej gry tego nie czytają). Gra ta polega na zarządzaniu firmą transportową. Mam w pracy kolegę (Cześć Stefan 👋), lubi on dzielić się swoją wiedzą programistyczną, doświadczeniem projektowym i zacheca ludzi do próbowania nowych rzeczy. Podczas rozmowy z nim połączył on następujące kropki: chęć zrobienia czegoś nowgo + wiedział o moim poprzednim bocie do gry, rozmawiając z nim ostatnio podrzucił mi on pomysł aby rozwinąć tego bota o szukanie optymalnej drogii z pomocą algorytmu A*, stąd wziął się ten wątek/projekt. Ja jestem osobą, która nie lubi robić rzeczy bez realnego zastosowania. Np Zrób skrypt wyświetlający Hello world! na ekranie, kto z tego skorzysta? Co nie. Moim dodatkowym celem bedzie dowiezienie tego projektu na platformie GIT (github, codeberg), a moze i rowniez w formie video na platformie youtube. Dzięki czemu ten projekt zyska dodatkowy cel, jakim będzie dzielenie się wiedzą, nigdy tego nie robiłem ale kiedyś musi być ten pierwszy raz.
+The goal is to find the most efficient language for the tasks described in the specification below, based on two factors:
 
-# Etapy projektu
-## 1. Liczenie trasy na tablicy ASCII z wykorzystaniem algorytmu `Dijkstry`
-bez kosztów lub z kosztem rownym 1 dla wszystkich ruchów. Pierwszy krok do tematu, zmapowanie kodu ASCII do dwu wymiarowej tablicy, próby zastosowania algorytmu, obliiczenie ile jest mozliwych sciezek i ktora/ktore są najlepsze. Powtórzenie tego na kilku większych lub bardziej skoplikowanych przykładach niz ten ponizszy:
-```
+1. Execution time.
+2. RAM consumption.
+
+# Motivation
+I want to learn and fully understand something instead of constantly relying on knowledge provided by AI. This does not exclude using AI tools during this journey.
+
+For me, the motivation is to understand something well enough that, when someone asks me about it, I will be able to explain it.
+
+There is also one additional goal described at the end of the project background section.
+
+# Project Background
+In the past, I wrote a bot for the game [Transport Tycoon](https://transporttycoon.pl) that performed basic actions for me.
+
+I hope the creators of the game are not reading this.
+
+The game is about managing a transportation company.
+
+I have a colleague at work — hi, Stefan 👋 — who enjoys sharing his programming knowledge and project experience, and encourages people to try new things.
+
+During one of our conversations, he connected the following dots:
+
+- I wanted to create something new.
+- He knew about my previous game bot.
+
+He suggested expanding the bot by adding optimal route calculation using the A* algorithm. That is where this idea and project came from.
+
+I am the kind of person who does not enjoy creating things without a practical use case.
+
+For example:
+
+> Create a script that displays `Hello, World!` on the screen.
+
+Who is actually going to use that?
+
+My additional goal is to publish this project on a Git platform such as GitHub or Codeberg, and perhaps also create videos about it for YouTube.
+
+This would give the project another purpose: sharing knowledge.
+
+I have never done that before, but there has to be a first time.
+
+# Project Stages
+### 1. Calculating a route on an ASCII grid using `Dijkstra's algorithm`
+
+Initially, movements will either have no cost or all movements will have an equal cost of `1`.
+
+This will be the first step into the topic and will include:
+
+- Mapping ASCII characters to a two-dimensional array.
+- Attempting to implement the algorithm.
+- Calculating how many possible paths exist.
+- Determining which path or paths are optimal.
+
+I will repeat this process using several larger or more complicated examples than the one below:
+
+```text
 S . . . #
 # # . . #
 . . . # .
 . # . . E
 ```
+### 2. Repeating the tasks from the first stage, but adding movement weights and costs using the A* algorithm
 
-## 2. Powtórzenie zadań z punktu pierwszego, ale z dodaniem wag/kosztów poruszania się z algorytmem `A*`
+### 3. Level up: working with OpenStreetMap data in the .osm.pbf format using Dijkstra's algorithm and A*
 
-## 3. Level up praca z OpenStreetMap w postaci pliku .osm.pbf `Dijkstry + A*`
-
-# Wymagania/Specyfikacja
-Wszystkie wymagania dotyczące specyfikacji, np hardware lub software będą podane później gdy pierwsze kroki zostaną poczynione.
+# Requirements / Specification
+All specification requirements, including hardware and software requirements, will be provided later, once the first steps of the project have been completed.
