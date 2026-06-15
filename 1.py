@@ -49,12 +49,72 @@ def print_grid(grid: list[str]):
         print("")
 
 
+def find_char_location(char: str, grid: list[str]) -> list[int]:
+    for row_idx, row in enumerate(grid):
+        for col_idx, col in enumerate(row):
+            if col == char:
+                return [col_idx, row_idx]
+
+    raise ValueError(f"Cannot find {char} in grid. Look in help for meaning.")
+
+
+def get_possible_moves(
+    grid: list[str],
+    current_location: list[int],
+    previous_location: list[int] | None = None,
+) -> list[int]:
+    moves = []
+    # generate next possible moves
+    curr_x, curr_y = current_location
+    moves.append([curr_x + 1, curr_y])
+    moves.append([curr_x - 1, curr_y])
+    moves.append([curr_x, curr_y + 1])
+    moves.append([curr_x, curr_y - 1])
+
+    # proove them
+    move_ii = 0
+    while move_ii < len(moves):
+        next_x, next_y = moves[move_ii]
+        if previous_location:  # exclude where path comming from / do not make step back
+            prev_x, prev_y = previous_location
+            if prev_x == next_x and prev_y == next_y:
+                moves.remove(moves[move_ii])
+                move_ii -= 1
+                continue
+        if (
+            next_x < 0
+            or next_y < 0
+            or next_x > len(grid[0]) - 1
+            or next_y > len(grid) - 1
+        ):  # prevent going out of map range
+            moves.remove(moves[move_ii])
+            move_ii -= 1
+            continue
+        move_ii += 1
+
+    return moves
+
+
+def find_paths(grid: list[str], start: list[int], end: list[int]):
+    paths = []
+    # TODO:
+
+
 def process_file(filename: str) -> bool:
     try:
         print(filename)
         lines = read_file(filename)
         grid = parse_file(lines)
         print_grid(grid)
+        start_location = find_char_location("S", grid)
+        print("Start location: ", start_location)
+        end_location = find_char_location("E", grid)
+        print("End location: ", end_location)
+
+        # print(get_possible_moves(grid, [0, 0]))
+        # print(get_possible_moves(grid, [4, 3]))
+        # print(get_possible_moves(grid, [0, 0], [0, 1]))
+
         return True
     except ():
         print("Cannot read the file")
