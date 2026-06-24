@@ -1,4 +1,13 @@
 import copy
+from rich.progress import track
+from rich.style import Style
+from rich.console import Console
+
+verbose = False
+console = Console()
+
+default_path_style = Style(color="white", bgcolor="black")
+correct_path_style = Style(bgcolor="green", color="black")
 
 
 def read_file(filename: str) -> list[str]:
@@ -38,18 +47,79 @@ def parse_file(lines: list[str]):
     return grid
 
 
-def print_grid(grid: list[str]):
+def is_included(path: list[list[int]], row_idx: int, col_idx: int) -> bool:
+    for coordinates in path:
+        y, x = coordinates
+        if row_idx == y and col_idx == x:
+            return True
+    return False
+
+
+def get_best_paths(paths: list[list[list[int]]]) -> list[list[list[int]]]:
+    best_paths = []
+    shortest_length = len(paths[0])
+    for path in paths:
+        if len(path) < shortest_length:
+            shortest_length = len(path)
+
+    for path in paths:
+        if len(path) == shortest_length:
+            best_paths.append(path)
+
+    return best_paths
+
+
+def print_grid(
+    grid: list[str],
+    marking_points: list[list[list[int]]] | None = None,
+):
     ii = 0
-    print("  ", end="")
-    while ii <= len(grid):
-        print(ii, end=" ")
+    print_style = default_path_style
+    console.print("  ", end="")
+    while ii < len(grid):
+        console.print(ii, end=" ")
         ii += 1
-    print()
+    console.print()
     for row_idx, row in enumerate(grid):
-        print(row_idx, end=" ")
-        for col in row:
-            print(col, end=" ")
-        print("")
+        console.print(row_idx, end=" ")
+        for col_idx, col in enumerate(row):
+            console.print(col, end=" ", style=print_style)
+        console.print("")
+
+
+def print_paths(grid: list[str], paths: list[list[list[int]]]):
+    console.print("  ", end="")
+    combined_grid = []
+    header = ""
+    print_style = default_path_style
+
+    ii = 0
+    while ii < len(grid):
+        combined_grid.append("")
+        ii += 1
+
+    for path in paths:
+        ii = 0
+        header += "|   "
+        while ii < len(grid):
+            header += f"{ii} "
+            ii += 1
+
+    for path in paths:
+        for row_idx, row in enumerate(grid):
+            combined_grid[row_idx] += f"| {row_idx} "
+            for col_idx, col in enumerate(row):
+                print_style = (
+                    correct_path_style
+                    if is_included(path, row_idx, col_idx)
+                    else default_path_style
+                )
+                combined_grid[row_idx] += f"[{print_style}]{col}[/{print_style}] "
+
+    console.print("")
+    console.print(header)
+    for line in combined_grid:
+        console.print(line)
 
 
 def find_char_location(char: str, grid: list[str]) -> list[int]:
@@ -109,7 +179,9 @@ def get_possible_moves(
     return moves
 
 
-def find_paths(grid: list[str], start: list[int], end: list[int]):
+def find_paths(
+    grid: list[str], start: list[int], end: list[int]
+) -> list[list[list[int]]]:
     paths = []
     for move in get_possible_moves(grid, start):
         paths.append([start, move])
@@ -131,7 +203,8 @@ def find_paths(grid: list[str], start: list[int], end: list[int]):
                 paths_researched = False
 
         for path_ii, path in enumerate(paths):
-            print(path_ii, path)
+            if verbose:
+                print(path_ii, path)
             buff = copy.deepcopy(path)
             moves = get_possible_moves(grid, path[len(path) - 1], path)
             if len(moves) == 0:  # test
@@ -147,9 +220,12 @@ def find_paths(grid: list[str], start: list[int], end: list[int]):
                         paths.append(deep_buff)
 
         ii += 1
-    print("------")
+    if verbose:
+        print("------")
     for path_ii, path in enumerate(paths):
         print(path_ii, path)
+
+    return paths
 
 
 def process_file(filename: str) -> bool:
@@ -166,7 +242,15 @@ def process_file(filename: str) -> bool:
         # print(get_possible_moves(grid, [0, 0]))
         # print(get_possible_moves(grid, [4, 3]))
         # print(get_possible_moves(grid, [0, 0], [[0, 1], [1, 0]]))
-        find_paths(grid, start_location, end_location)
+        found_paths = find_paths(grid, start_location, end_location)
+        best_paths = get_best_paths(found_paths)
+        # print_grid(grid, found_paths)
+        console.print()
+        console.print("= = = = = All paths  = = = = =")
+        print_paths(grid, found_paths)
+        console.print()
+        console.print("= = = = = Best paths = = = = =")
+        print_paths(grid, best_paths)
 
         return True
     except ():
